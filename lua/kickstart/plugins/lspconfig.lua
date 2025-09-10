@@ -24,8 +24,6 @@ return {
       'WhoIsSethDaniel/mason-tool-installer.nvim',
 
       -- Useful status updates for LSP.
-      { 'j-hui/fidget.nvim', opts = {} },
-
       -- Allows extra capabilities provided by blink.cmp
       'saghen/blink.cmp',
     },
@@ -126,6 +124,28 @@ return {
           --  Useful when you're not sure what type a variable is and you want to see
           --  the definition of its *type*, not where it was *defined*.
           map('grt', require('telescope.builtin').lsp_type_definitions, '[G]oto [T]ype Definition')
+          map('<leader>d', function()
+            -- Get diagnostics for the current buffer
+            local diagnostics = vim.diagnostic.get(event.buf, {
+              -- To show only hints, use:
+              severity = vim.diagnostic.severity.HINT,
+              -- To show errors, warnings, and hints, use:
+              -- severity = { min = vim.diagnostic.severity.HINT },
+            })
+            if vim.tbl_isempty(diagnostics) then
+              require 'notify'('No diagnostics for this line', 'info', { title = 'LSP', timeout = 2000 })
+              return
+            end
+
+            -- Format messages for notify
+            local messages = {}
+            for _, d in ipairs(diagnostics) do
+              table.insert(messages, '- ' .. d.message)
+            end
+
+            -- Display in a notification
+            require 'notify'(table.concat(messages, '\n'), 'info', { title = 'LSP Diagnostics' })
+          end, '[D]iagnostics in Notify')
 
           -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
           ---@param client vim.lsp.Client
@@ -264,6 +284,10 @@ return {
             },
           },
         },
+        buf = {
+          filetypes = { 'proto' },
+          root_dir = require('lspconfig.util').root_pattern('buf.yaml', '.git'),
+        },
         omnisharp = {
           cmd = { 'omnisharp', '--languageserver', '--hostPID', tostring(vim.fn.getpid()) },
           filetypes = { 'cs' },
@@ -290,6 +314,7 @@ return {
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
+        'buf',
         'goimports-reviser',
         'gofumpt',
         'golines',

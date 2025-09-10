@@ -22,7 +22,7 @@ return {
         show_hidden_count = true,
       },
       window = {
-        width = 25,
+        width = 27,
         mappings = {
           ['\\'] = 'close_window',
         },

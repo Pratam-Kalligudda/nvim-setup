@@ -11,7 +11,10 @@
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup({
   -- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
-
+  {
+    'uarun/vim-protobuf',
+    ft = 'proto',
+  },
   {
     'NMAC427/guess-indent.nvim',
     opts = {

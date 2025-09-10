@@ -33,22 +33,22 @@ return {
       end
       require('mini.sessions').setup()
       -- ✅ Setup mini.starter (startup dashboard)
-      require('mini.starter').setup {
-        evaluate_single = true,
-        items = {
-          require('mini.starter').sections.builtin_actions(),
-          require('mini.starter').sections.recent_files(5, true),
-          require('mini.starter').sections.sessions(5, true),
-        },
-        header = [[
-███╗   ██╗██╗   ██╗███╗   ███╗██╗███╗   ██╗
-████╗  ██║██║   ██║████╗ ████║██║████╗  ██║
-██╔██╗ ██║██║   ██║██╔████╔██║██║██╔██╗ ██║
-██║╚██╗██║██║   ██║██║╚██╔╝██║██║██║╚██╗██║
-██║ ╚████║╚██████╔╝██║ ╚═╝ ██║██║██║ ╚████║
-╚═╝  ╚═══╝ ╚═════╝ ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝
-        ]],
-      }
+      --       require('mini.starter').setup {
+      --         evaluate_single = true,
+      --         items = {
+      --           require('mini.starter').sections.builtin_actions(),
+      --           require('mini.starter').sections.recent_files(5, true),
+      --           require('mini.starter').sections.sessions(5, true),
+      --         },
+      --         header = [[
+      -- ███╗   ██╗██╗   ██╗███╗   ███╗██╗███╗   ██╗
+      -- ████╗  ██║██║   ██║████╗ ████║██║████╗  ██║
+      -- ██╔██╗ ██║██║   ██║██╔████╔██║██║██╔██╗ ██║
+      -- ██║╚██╗██║██║   ██║██║╚██╔╝██║██║██║╚██╗██║
+      -- ██║ ╚████║╚██████╔╝██║ ╚═╝ ██║██║██║ ╚████║
+      -- ╚═╝  ╚═══╝ ╚═════╝ ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝
+      --         ]],
+      --       }
       -- ... and there is more!
       --  Check out: https://github.com/echasnovski/mini.nvim
     end,
